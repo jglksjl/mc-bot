@@ -1,0 +1,26 @@
+const mineflayer = require("mineflayer");
+const http = require("http");
+
+// 7/24 uyanık kalması için gereken web sunucusu
+http.createServer((req, res) => {
+    res.write("Sunucu Botu Aktif!");
+    res.end();
+}).listen(8080);
+
+// Minecraft Bot Ayarları
+function createBot() {
+    const bot = mineflayer.createBot({
+        host: "chickenserver.mcsh.io",
+        port: 25565,
+        username: "724_Bot",
+    });
+
+    bot.on("login", () => console.log("Bot oyuna girdi!"));
+    bot.on("end", () => {
+        console.log("Bağlantı kesildi, 5 saniye sonra tekrar denenecek...");
+        setTimeout(createBot, 5000);
+    });
+    bot.on("error", (err) => console.log("Hata: " + err));
+}
+
+createBot();
